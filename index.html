@@ -589,6 +589,44 @@ body.menu-open header.nav{z-index:60}
 .lbx:hover,.lbn:hover{background:var(--y);color:var(--k)}
 #lbCount{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);color:var(--mut);font-size:13px}
 @media (max-width:900px){.gstrip{grid-template-columns:1fr 1fr}.gstrip .gtile{height:160px}.lightbox{padding:60px 10px}}
+
+/* ===== QUÉ HACEMOS DINÁMICO ===== */
+.pmarq{display:flex;flex-direction:column;gap:14px;overflow:hidden;margin-top:6px;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.prow{overflow:hidden}
+.ptrack2{display:flex;gap:14px;width:max-content;animation:marq calc(var(--n)*6s) linear infinite}
+.prow.rev .ptrack2{animation-direction:reverse}
+.pmarq:hover .ptrack2{animation-play-state:paused}
+.ptile{margin:0;flex:none;height:230px;border-radius:12px;overflow:hidden;position:relative;cursor:zoom-in;background:var(--d3);border:1px solid var(--dl)}
+.ptile img{height:100%;width:auto;display:block;transition:transform .5s}
+.ptile:hover img{transform:scale(1.06)}
+.ptile:hover{border-color:#5a4a20}
+.ptile figcaption{position:absolute;left:0;right:0;bottom:0;padding:24px 12px 10px;font-size:13px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.8));opacity:0;transition:.3s}
+.ptile:hover figcaption{opacity:1}
+.pgrid8{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.pcard8{position:relative;background:var(--d3);border:1px solid var(--dl);border-radius:12px;padding:18px 16px;min-height:124px;overflow:hidden;transition:border-color .25s,transform .25s}
+.pcard8 .pi{width:44px;height:44px;border-radius:10px;background:#2a2b30;display:flex;align-items:center;justify-content:center;margin-bottom:12px;transition:background .25s}
+.pcard8 svg{width:24px;height:24px;fill:none;stroke:var(--y);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:stroke .25s}
+.pcard8 b{display:block;font:700 20px "Barlow Condensed";color:#fff;letter-spacing:.3px}
+.pcard8 span{display:block;font-size:13px;color:var(--mut);max-height:0;opacity:0;transition:max-height .3s,opacity .3s,margin .3s}
+.pcard8:hover{border-color:#5a4a20;transform:translateY(-3px)}
+.pcard8:hover .pi{background:var(--y)}.pcard8:hover svg{stroke:var(--k)}
+.pcard8:hover span{max-height:60px;opacity:1;margin-top:4px}
+.tickers{margin-top:44px;display:flex;flex-direction:column;gap:6px}
+.tlabel{font:600 11px Barlow;letter-spacing:2.5px;text-transform:uppercase;color:var(--mut);margin-top:6px}
+.ticker{overflow:hidden;border-top:1px solid var(--dl);border-bottom:1px solid var(--dl);padding:10px 0}
+.ttrack{display:flex;width:max-content;animation:tick 38s linear infinite}
+.ticker.rev .ttrack{animation-direction:reverse;animation-duration:30s}
+.ttrack>div{display:flex;align-items:center;flex:none}
+.ticker span{font:700 44px/1 "Barlow Condensed";text-transform:uppercase;letter-spacing:1px;white-space:nowrap;padding:0 18px}
+.ticker i{font-style:normal;color:var(--y);font-size:16px}
+.ticker.mat span{color:transparent;-webkit-text-stroke:1.2px #8b8f96}
+.ticker.mat span:hover{color:#fff;-webkit-text-stroke:0}
+.ticker.ind span{color:var(--y)}
+.ticker:hover .ttrack{animation-play-state:paused}
+@keyframes tick{to{transform:translateX(-50%)}}
+@media (max-width:900px){.pgrid8{grid-template-columns:1fr 1fr}.pcard8 span{max-height:60px;opacity:1;margin-top:4px}.ptile{height:170px}.ticker span{font-size:30px}}
+@media (hover:none){.pcard8 span{max-height:60px;opacity:1;margin-top:4px}.ptile figcaption{opacity:1}}
+@media (prefers-reduced-motion:reduce){.ptrack2,.ttrack{animation:none}.prow,.ticker{overflow-x:auto}}
 @media (max-width:900px){.menu{background:var(--d0);border-color:var(--dl)}.side .box{display:block;overflow:visible}.btiles{display:flex;overflow-x:auto;padding:8px;scroll-snap-type:x mandatory}.btile{flex:0 0 92px;scroll-snap-align:start}.bitem{border-right-color:var(--dl)}}
 </style>
 </head>
@@ -668,29 +706,14 @@ body.menu-open header.nav{z-index:60}
  <section class="block alt"><div class="wrap">
   <div class="eyebrow">Qué hacemos</div>
   <h2 class="h2">Piezas de fundición a la medida de la industria moderna</h2>
-  <div class="gstrip" data-gal><figure class="gtile"><img src="img/min/valvula.webp" data-full="img/valvula.webp" alt="Válvula industrial" loading="lazy" decoding="async"><figcaption>Válvula industrial</figcaption></figure><figure class="gtile"><img src="img/min/carcasa-bomba.webp" data-full="img/carcasa-bomba.webp" alt="Carcasa de bomba" loading="lazy" decoding="async"><figcaption>Carcasa de bomba</figcaption></figure><figure class="gtile"><img src="img/min/reductor-engranes.webp" data-full="img/reductor-engranes.webp" alt="Reductor con engranes fundidos" loading="lazy" decoding="async"><figcaption>Reductor con engranes fundidos</figcaption></figure><figure class="gtile"><img src="img/min/molde-vidrio-incandescente.webp" data-full="img/molde-vidrio-incandescente.webp" alt="Molde para la industria del vidrio en operación" loading="lazy" decoding="async"><figcaption>Molde para la industria del vidrio en operación</figcaption></figure></div>
-  <div class="two-cols">
-   <div>
-    <h3 class="subh">Lo que fabricamos</h3>
-    <ul class="prodlist">
-     <li>Moldes y bombillos para la industria del vidrio</li>
-     <li>Engranes, coronas, mazas, chumaceras y coples</li>
-     <li>Partes para suspensión de tractocamiones</li>
-     <li>Cadenas transportadoras en hierro o acero</li>
-     <li>Válvulas industriales</li>
-     <li>Bombas de agua y bombas para lodos</li>
-     <li>Piezas para excavadoras</li>
-     <li>Implementos agrícolas</li>
-    </ul>
-   </div>
-   <div>
-    <h3 class="subh">Materiales</h3>
-    <div class="chipset"><span>Hierro nodular</span><span>Hierro gris</span><span>Acero al manganeso</span><span>Acero inoxidable</span><span>Aceros al carbón</span><span>Aceros ajustados a especificación</span><span>Bronce y aluminio, bajo especificación</span></div>
-    <h3 class="subh" style="margin-top:26px">Industrias que atendemos</h3>
-    <div class="chipset ind"><span>Tequilera</span><span>Azucarera</span><span>Vidrio</span><span>Agrícola</span><span>Minería</span><span>Automotriz y transporte</span></div>
-   </div>
+ </div>
+  <div class="pmarq" data-gal><div class="prow"><div class="ptrack2" style="--n:7"><figure class="ptile"><img src="img/min/valvula.webp" data-full="img/valvula.webp" alt="Válvula industrial" loading="lazy" decoding="async"><figcaption>Válvula industrial</figcaption></figure><figure class="ptile"><img src="img/min/molde-vidrio-incandescente.webp" data-full="img/molde-vidrio-incandescente.webp" alt="Molde para la industria del vidrio en operación" loading="lazy" decoding="async"><figcaption>Molde para la industria del vidrio en operación</figcaption></figure><figure class="ptile"><img src="img/min/reductor-engranes.webp" data-full="img/reductor-engranes.webp" alt="Reductor con engranes fundidos" loading="lazy" decoding="async"><figcaption>Reductor con engranes fundidos</figcaption></figure><figure class="ptile"><img src="img/min/catarina.webp" data-full="img/catarina.webp" alt="Catarina para cadena transportadora" loading="lazy" decoding="async"><figcaption>Catarina para cadena transportadora</figcaption></figure><figure class="ptile"><img src="img/min/soportes-suspension.webp" data-full="img/soportes-suspension.webp" alt="Soportes para suspensión" loading="lazy" decoding="async"><figcaption>Soportes para suspensión</figcaption></figure><figure class="ptile"><img src="img/min/molde-botella.webp" data-full="img/molde-botella.webp" alt="Molde para botella de vidrio" loading="lazy" decoding="async"><figcaption>Molde para botella de vidrio</figcaption></figure><figure class="ptile"><img src="img/min/helice.webp" data-full="img/helice.webp" alt="Hélice fundida" loading="lazy" decoding="async"><figcaption>Hélice fundida</figcaption></figure><figure class="ptile" aria-hidden="true"><img src="img/min/valvula.webp" data-full="img/valvula.webp" alt="Válvula industrial" loading="lazy" decoding="async"><figcaption>Válvula industrial</figcaption></figure><figure class="ptile" aria-hidden="true"><img src="img/min/molde-vidrio-incandescente.webp" data-full="img/molde-vidrio-incandescente.webp" alt="Molde para la industria del vidrio en operación" loading="lazy" decoding="async"><figcaption>Molde para la industria del vidrio en operación</figcaption></figure><figure class="ptile" aria-hidden="true"><img src="img/min/reductor-engranes.webp" data-full="img/reductor-engranes.webp" alt="Reductor con engranes fundidos" loading="lazy" decoding="async"><figcaption>Reductor con engranes fundidos</figcaption></figure><figure class="ptile" aria-hidden="true"><img src="img/min/catarina.webp" data-full="img/catarina.webp" alt="Catarina para cadena transportadora" loading="lazy" decoding="async"><figcaption>Catarina para cadena transportadora</figcaption></figure><figure class="ptile" aria-hidden="true"><img src="img/min/soportes-suspension.webp" data-full="img/soportes-suspension.webp" alt="Soportes para suspensión" loading="lazy" decoding="async"><figcaption>Soportes para suspensión</figcaption></figure><figure class="ptile" aria-hidden="true"><img src="img/min/molde-botella.webp" data-full="img/molde-botella.webp" alt="Molde para botella de vidrio" loading="lazy" decoding="async"><figcaption>Molde para botella de vidrio</figcaption></figure><figure class="ptile" aria-hidden="true"><img src="img/min/helice.webp" data-full="img/helice.webp" alt="Hélice fundida" loading="lazy" decoding="async"><figcaption>Hélice fundida</figcaption></figure></div></div><div class="prow rev"><div class="ptrack2" style="--n:7"><figure class="ptile"><img src="img/min/carcasa-bomba.webp" data-full="img/carcasa-bomba.webp" alt="Carcasa de bomba" loading="lazy" decoding="async"><figcaption>Carcasa de bomba</figcaption></figure><figure class="ptile"><img src="img/min/anillos-fundidos.webp" data-full="img/anillos-fundidos.webp" alt="Anillos fundidos" loading="lazy" decoding="async"><figcaption>Anillos fundidos</figcaption></figure><figure class="ptile"><img src="img/min/planta-moldeo.webp" data-full="img/planta-moldeo.webp" alt="Área de moldeo en la planta" loading="lazy" decoding="async"><figcaption>Área de moldeo en la planta</figcaption></figure><figure class="ptile"><img src="img/min/lote-piezas-suspension.webp" data-full="img/lote-piezas-suspension.webp" alt="Lote de piezas de suspensión" loading="lazy" decoding="async"><figcaption>Lote de piezas de suspensión</figcaption></figure><figure class="ptile"><img src="img/min/molde-vidrio.webp" data-full="img/molde-vidrio.webp" alt="Molde para vidrio" loading="lazy" decoding="async"><figcaption>Molde para vidrio</figcaption></figure><figure class="ptile"><img src="img/min/piezas-maquinadas.webp" data-full="img/piezas-maquinadas.webp" alt="Piezas fundidas con maquinado" loading="lazy" decoding="async"><figcaption>Piezas fundidas con maquinado</figcaption></figure><figure class="ptile"><img src="img/min/pieza-artistica.webp" data-full="img/pieza-artistica.webp" alt="Pieza artística fundida" loading="lazy" decoding="async"><figcaption>Pieza artística fundida</figcaption></figure><figure class="ptile" aria-hidden="true"><img src="img/min/carcasa-bomba.webp" data-full="img/carcasa-bomba.webp" alt="Carcasa de bomba" loading="lazy" decoding="async"><figcaption>Carcasa de bomba</figcaption></figure><figure class="ptile" aria-hidden="true"><img src="img/min/anillos-fundidos.webp" data-full="img/anillos-fundidos.webp" alt="Anillos fundidos" loading="lazy" decoding="async"><figcaption>Anillos fundidos</figcaption></figure><figure class="ptile" aria-hidden="true"><img src="img/min/planta-moldeo.webp" data-full="img/planta-moldeo.webp" alt="Área de moldeo en la planta" loading="lazy" decoding="async"><figcaption>Área de moldeo en la planta</figcaption></figure><figure class="ptile" aria-hidden="true"><img src="img/min/lote-piezas-suspension.webp" data-full="img/lote-piezas-suspension.webp" alt="Lote de piezas de suspensión" loading="lazy" decoding="async"><figcaption>Lote de piezas de suspensión</figcaption></figure><figure class="ptile" aria-hidden="true"><img src="img/min/molde-vidrio.webp" data-full="img/molde-vidrio.webp" alt="Molde para vidrio" loading="lazy" decoding="async"><figcaption>Molde para vidrio</figcaption></figure><figure class="ptile" aria-hidden="true"><img src="img/min/piezas-maquinadas.webp" data-full="img/piezas-maquinadas.webp" alt="Piezas fundidas con maquinado" loading="lazy" decoding="async"><figcaption>Piezas fundidas con maquinado</figcaption></figure><figure class="ptile" aria-hidden="true"><img src="img/min/pieza-artistica.webp" data-full="img/pieza-artistica.webp" alt="Pieza artística fundida" loading="lazy" decoding="async"><figcaption>Pieza artística fundida</figcaption></figure></div></div></div>
+  <div class="wrap">
+  <h3 class="subh" style="margin-top:40px">Lo que fabricamos</h3>
+  <div class="pgrid8"><div class="pcard8"><div class="pi"><svg viewBox="0 0 24 24"><path d="M10 2h4v4l2 3v12a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V9l2-3z"/><path d="M8 13h8"/></svg></div><b>Moldes para vidrio</b><span>Moldes y bombillos para la industria del vidrio</span></div><div class="pcard8"><div class="pi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg></div><b>Engranes y coples</b><span>Engranes, coronas, mazas, chumaceras y coples</span></div><div class="pcard8"><div class="pi"><svg viewBox="0 0 24 24"><path d="M2 7h12v9H2zM14 10h4l3 3v3h-7z"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></div><b>Suspensión</b><span>Partes para suspensión de tractocamiones</span></div><div class="pcard8"><div class="pi"><svg viewBox="0 0 24 24"><path d="M10 14l4-4"/><path d="M10 7l1-1a4 4 0 0 1 6 6l-1 1"/><path d="M14 17l-1 1a4 4 0 0 1-6-6l1-1"/></svg></div><b>Cadenas</b><span>Cadenas transportadoras en hierro o acero</span></div><div class="pcard8"><div class="pi"><svg viewBox="0 0 24 24"><circle cx="12" cy="14" r="5"/><path d="M2 14h5M17 14h5M12 9V4M8 4h8"/></svg></div><b>Válvulas</b><span>Válvulas industriales</span></div><div class="pcard8"><div class="pi"><svg viewBox="0 0 24 24"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/><path d="M9 15a3 3 0 0 0 3 3"/></svg></div><b>Bombas</b><span>Bombas de agua y bombas para lodos</span></div><div class="pcard8"><div class="pi"><svg viewBox="0 0 24 24"><path d="M2 20h11v-4H2z"/><path d="M7 16l4-8 7 3-2 5"/><path d="M18 11l3 4h-4"/></svg></div><b>Excavadoras</b><span>Piezas para excavadoras</span></div><div class="pcard8"><div class="pi"><svg viewBox="0 0 24 24"><path d="M12 21v-9"/><path d="M12 12c0-4 3-7 7-7 0 4-3 7-7 7z"/><path d="M12 15c0-3-2-5-5-5 0 3 2 5 5 5z"/></svg></div><b>Agrícola</b><span>Implementos agrícolas</span></div></div>
   </div>
- </div></section>
+  <div class="tickers"><div class="tlabel wrap">Materiales</div><div class="ticker mat"><div class="ttrack"><div><span>Hierro nodular</span><i>◆</i><span>Hierro gris</span><i>◆</i><span>Acero al manganeso</span><i>◆</i><span>Acero inoxidable</span><i>◆</i><span>Aceros al carbón</span><i>◆</i><span>Aceros a especificación</span><i>◆</i><span>Bronce</span><i>◆</i><span>Aluminio</span><i>◆</i></div><div aria-hidden="true"><span>Hierro nodular</span><i>◆</i><span>Hierro gris</span><i>◆</i><span>Acero al manganeso</span><i>◆</i><span>Acero inoxidable</span><i>◆</i><span>Aceros al carbón</span><i>◆</i><span>Aceros a especificación</span><i>◆</i><span>Bronce</span><i>◆</i><span>Aluminio</span><i>◆</i></div></div></div><div class="tlabel wrap">Industrias que atendemos</div><div class="ticker ind rev"><div class="ttrack"><div><span>Tequilera</span><i>◆</i><span>Azucarera</span><i>◆</i><span>Vidrio</span><i>◆</i><span>Agrícola</span><i>◆</i><span>Minería</span><i>◆</i><span>Automotriz</span><i>◆</i><span>Transporte</span><i>◆</i></div><div aria-hidden="true"><span>Tequilera</span><i>◆</i><span>Azucarera</span><i>◆</i><span>Vidrio</span><i>◆</i><span>Agrícola</span><i>◆</i><span>Minería</span><i>◆</i><span>Automotriz</span><i>◆</i><span>Transporte</span><i>◆</i></div></div></div></div>
+ </section>
 
  <section class="block"><div class="wrap">
   <div class="headrow"><div><div class="eyebrow">RB Partes de Suspensión</div><h2 class="h2">Partes de suspensión para camiones de uso rudo</h2></div><a class="lnk" href="#catalogo">Ver todo el catálogo</a></div>
@@ -1428,7 +1451,7 @@ addEventListener('resize',()=>{sizeIntro();placeForge()});
 function countUp(el){const to=+el.dataset.count,suf=el.dataset.suffix||'',pre=el.dataset.pre||'',st0=performance.now();const f=n=>{const k=clamp((n-st0)/1200);el.textContent=pre+Math.round(to*easeOut(k))+(k===1?suf:'');if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');e.target.querySelectorAll('[data-count]').forEach(countUp);if(e.target.dataset.count)countUp(e.target);io.unobserve(e.target)}),{threshold:.15});
 function setupReveal(){
- document.querySelectorAll('#site section.block .eyebrow, #site section.block .h2, #site section.block .lnk, .about-row p, .mini-stats, #site .cards3>*, #site .cards4>*, .gstrip .gtile, .specs>*, .prodlist li, .faq details, .chipset, .clients>*, .tl>div, .cta .wrap>*, .stats>*, .contact>*, .hero .wrap>*').forEach(el=>{
+ document.querySelectorAll('#site section.block .eyebrow, #site section.block .h2, #site section.block .lnk, .about-row p, .mini-stats, #site .cards3>*, #site .cards4>*, .pcard8, .specs>*, .faq details, .clients>*, .tl>div, .cta .wrap>*, .stats>*, .contact>*, .hero .wrap>*').forEach(el=>{
   if(el.closest('#intro'))return;
   const sib=[...el.parentElement.children].indexOf(el);
   el.classList.add('rv'); el.style.transitionDelay=(sib%4)*90+'ms'; io.observe(el);
@@ -1470,7 +1493,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeWaMenu()});
 // ====== GALERÍA CON VISOR ======
 (function(){let list=[],i=0;const lb=$('#lb'),im=$('#lbImg');
  const show=()=>{im.src=list[i].dataset.full||list[i].src;im.alt=list[i].alt;$('#lbCount').textContent=(i+1)+' / '+list.length;$('#lbCap').textContent=list[i].alt};
- document.addEventListener('click',e=>{const t=e.target.closest('[data-gal] img');if(t){list=[...t.closest('[data-gal]').querySelectorAll('img')];i=list.indexOf(t);show();lb.classList.add('open');return}
+ document.addEventListener('click',e=>{const t=e.target.closest('[data-gal] img');if(t){list=[...t.closest('[data-gal]').querySelectorAll('figure:not([aria-hidden]) img')];i=Math.max(0,list.findIndex(x=>(x.dataset.full||x.src)===(t.dataset.full||t.src)));show();lb.classList.add('open');return}
   const b=e.target.closest('[data-lb]');if(b||e.target===lb){const a=b?b.dataset.lb:'close';if(a==='close')lb.classList.remove('open');if(a==='next'){i=(i+1)%list.length;show()}if(a==='prev'){i=(i-1+list.length)%list.length;show()}}});
  document.addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')lb.classList.remove('open');if(e.key==='ArrowRight'){i=(i+1)%list.length;show()}if(e.key==='ArrowLeft'){i=(i-1+list.length)%list.length;show()}});
 })();
