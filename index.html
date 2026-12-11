@@ -198,7 +198,7 @@ td .th{width:36px;height:36px;border-radius:6px;background:#eeede9}
 
 /* ===== INTRO FORJA ===== */
 .intro{position:relative;background:radial-gradient(ellipse at 50% 42%,#2b1b11 0%,#161618 58%,#111113 100%);color:#fff;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px 20px 36px}
-#embers{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+
 .intro .glow{position:absolute;left:50%;top:50%;width:80vmin;height:80vmin;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(255,130,30,.45),rgba(255,70,0,0) 62%);opacity:0;pointer-events:none}
 #forgeSlot{flex:none;position:relative}
 .intro-text{position:relative;margin-top:22px;opacity:0;transform:translateY(14px);transition:opacity .9s ease,transform .9s ease}
@@ -652,9 +652,6 @@ body.menu-open header.nav{z-index:60}
 .hshade{position:absolute;inset:0;z-index:1;background:
  linear-gradient(180deg,#111113 0%,rgba(17,17,19,.75) 12%,rgba(17,17,19,.25) 32%,rgba(17,17,19,.25) 62%,rgba(21,21,23,.8) 86%,var(--d1) 100%),
  linear-gradient(90deg,rgba(17,17,19,.6) 0%,rgba(17,17,19,.35) 40%,rgba(17,17,19,0) 60%)}
-.hsparks{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
-.hsparks span{position:absolute;left:var(--x);bottom:-30px;width:2px;height:var(--h);border-radius:2px;background:linear-gradient(#fff3c4,#ffb000 40%,#ff5a00);box-shadow:0 0 6px rgba(255,150,0,.9);opacity:0;animation:hspark var(--d) linear var(--dl) infinite}
-@keyframes hspark{0%{opacity:0;transform:translate(0,0) rotate(18deg)}10%{opacity:1}75%{opacity:.8}100%{opacity:0;transform:translate(var(--dx),-85vh) rotate(18deg)}}
 .hero-full h1{font-size:68px;max-width:760px;margin:16px 0 18px;text-shadow:0 2px 24px rgba(0,0,0,.5)}
 .hero-full p{color:#d6d7d9;max-width:540px;font-size:17px;margin-bottom:28px;text-shadow:0 1px 12px rgba(0,0,0,.6)}
 .hero-full .eyebrow{color:var(--y)}
@@ -668,6 +665,11 @@ body.menu-open header.nav{z-index:60}
 @media (max-width:900px){.hero.hero-full{min-height:78vh;padding:80px 0 90px}.hero-full h1{font-size:42px}.hbg img{object-position:70% 40%}
  .hshade{background:linear-gradient(180deg,#111113 0%,rgba(17,17,19,.55) 18%,rgba(17,17,19,.55) 60%,var(--d1) 100%)}}
 @media (prefers-reduced-motion:reduce){.hbg img,.hsparks span{animation:none}.hsparks{display:none}}
+.page#p-inicio{position:relative}
+#p-inicio>#embers{position:absolute;left:0;top:0;width:100%;z-index:2;pointer-events:none}
+.intro-text,.scroll-hint{z-index:3}
+.intro:after{content:"";position:absolute;left:0;right:0;bottom:0;height:40%;background:linear-gradient(rgba(17,17,19,0),#111113);pointer-events:none}
+.intro>#forgeSlot,.intro .glow{z-index:1}
 @media (max-width:900px){.menu{background:var(--d0);border-color:var(--dl)}.side .box{display:block;overflow:visible}.btiles{display:flex;overflow-x:auto;padding:8px;scroll-snap-type:x mandatory}.btile{flex:0 0 92px;scroll-snap-align:start}.bitem{border-right-color:var(--dl)}}
 </style>
 </head>
@@ -692,8 +694,8 @@ body.menu-open header.nav{z-index:60}
 <main>
 <!-- INICIO -->
 <div class="page" id="p-inicio">
+ <canvas id="embers" aria-hidden="true"></canvas>
  <section class="intro" id="intro">
-  <canvas id="embers"></canvas>
   <div class="glow" id="glow"></div>
   <div id="forgeSlot"></div>
   <div class="intro-text"><h1>RB-Soluciones <span>Metálicas</span> y Modelos</h1><p>Fundición por inducción · Tlajomulco, Jalisco</p></div>
@@ -702,7 +704,6 @@ body.menu-open header.nav{z-index:60}
  <section class="hero hero-full">
   <div class="hbg"><img src="img/portada-vaciado.webp" alt="Vaciado de metal fundido" fetchpriority="high"></div>
   <div class="hshade"></div>
-  <div class="hsparks" aria-hidden="true"><span style="--x:57.8%;--d:4.6s;--dl:5.2s;--dx:-70px;--h:10px"></span><span style="--x:60.1%;--d:4.2s;--dl:4.1s;--dx:-75px;--h:24px"></span><span style="--x:63.0%;--d:5.0s;--dl:4.4s;--dx:-72px;--h:10px"></span><span style="--x:92.1%;--d:6.5s;--dl:4.7s;--dx:-71px;--h:24px"></span><span style="--x:42.7%;--d:4.9s;--dl:4.5s;--dx:-61px;--h:24px"></span><span style="--x:47.9%;--d:4.5s;--dl:2.5s;--dx:34px;--h:14px"></span><span style="--x:45.7%;--d:6.3s;--dl:1.5s;--dx:-66px;--h:10px"></span><span style="--x:71.0%;--d:6.5s;--dl:4.0s;--dx:-6px;--h:18px"></span><span style="--x:65.6%;--d:7.7s;--dl:2.9s;--dx:-45px;--h:14px"></span><span style="--x:78.4%;--d:5.0s;--dl:4.6s;--dx:-6px;--h:18px"></span><span style="--x:80.1%;--d:5.2s;--dl:7.8s;--dx:-63px;--h:24px"></span><span style="--x:49.1%;--d:5.4s;--dl:7.5s;--dx:-21px;--h:10px"></span><span style="--x:82.1%;--d:6.3s;--dl:7.0s;--dx:-36px;--h:18px"></span><span style="--x:72.7%;--d:6.3s;--dl:3.6s;--dx:38px;--h:18px"></span><span style="--x:66.1%;--d:6.7s;--dl:0.5s;--dx:18px;--h:24px"></span><span style="--x:55.7%;--d:5.5s;--dl:5.3s;--dx:-77px;--h:24px"></span><span style="--x:59.6%;--d:6.4s;--dl:3.9s;--dx:-49px;--h:18px"></span><span style="--x:47.1%;--d:5.0s;--dl:3.1s;--dx:42px;--h:10px"></span><span style="--x:49.2%;--d:5.6s;--dl:2.2s;--dx:-61px;--h:24px"></span><span style="--x:87.5%;--d:5.1s;--dl:3.3s;--dx:-30px;--h:24px"></span><span style="--x:92.7%;--d:4.6s;--dl:1.4s;--dx:-48px;--h:14px"></span><span style="--x:40.7%;--d:7.3s;--dl:1.5s;--dx:-41px;--h:14px"></span></div>
   <div class="wrap hcontent">
    <div class="eyebrow">Más de 20 años de experiencia</div>
    <h1>Fundimos los metales que mueven la industria</h1>
@@ -1427,7 +1428,7 @@ function sizeIntro(){
  const h=Math.round(Math.min(intro.clientHeight*.5,390,innerWidth*.62/AR));
  slot.style.height=h+'px'; slot.style.width=Math.round(h*AR)+'px';
  forge.style.width=slot.style.width; forge.style.height=slot.style.height;
- const c=$('#embers'); c.width=intro.clientWidth*devicePixelRatio; c.height=intro.clientHeight*devicePixelRatio;
+ const c=$('#embers'),hh=($('.hero-full')||{offsetHeight:0}).offsetHeight,H=intro.offsetHeight+hh; c.style.height=H+'px'; c.width=intro.clientWidth*devicePixelRatio; c.height=H*devicePixelRatio;
 }
 function hot(k){ // metal al rojo vivo (k=1) → frío (k=0)
  if(k<=0.001) return 'none';
@@ -1449,20 +1450,21 @@ function renderForge(t){
 }
 // chispas y brasas
 const cv=$('#embers'), cx=cv.getContext('2d'); let parts=[];
-function spawnEmber(){parts.push({x:Math.random()*cv.width,y:cv.height+10,vx:(Math.random()-.5)*.3,vy:-(.4+Math.random()*.9),life:1,dec:.002+Math.random()*.004,r:(1+Math.random()*1.8)*devicePixelRatio,spark:false})}
+function spawnEmber(age){const mx=260+Math.random()*420;parts.push({x:Math.random()*cv.width,y:Math.random()*cv.height*1.05,vx:(Math.random()-.5)*.3,vy:-(.35+Math.random()*.8)*devicePixelRatio,life:1,age:age||0,max:mx,r:(1+Math.random()*1.8)*devicePixelRatio,spark:false})}
+let embersSeeded=false;
 function spawnSpark(px,py){const ang=-Math.PI/2+(Math.random()-.5)*2.6,sp=(3+Math.random()*7)*devicePixelRatio;parts.push({x:px,y:py,vx:Math.cos(ang)*sp,vy:Math.sin(ang)*sp,life:1,dec:.02+Math.random()*.025,r:1.4*devicePixelRatio,spark:true})}
 function drawParts(t){
  cx.clearRect(0,0,cv.width,cv.height); cx.globalCompositeOperation='lighter';
- if(!RM && Math.random()<.35) spawnEmber();
+ if(!RM){if(!embersSeeded){embersSeeded=true;for(let i=0;i<Math.round(cv.height/(9*devicePixelRatio));i++)spawnEmber(Math.random()*400)}const k=cv.height/(1600*devicePixelRatio);if(Math.random()<.55*k)spawnEmber();if(Math.random()<.3*k)spawnEmber()}
  if(!animDone && t>1150 && t<2500){
    const f=forge.getBoundingClientRect(), ir=intro.getBoundingClientRect();
    const px=(f.left+f.width*.5-ir.left)*devicePixelRatio, py=(f.top+f.height*.63-ir.top)*devicePixelRatio;
    const n=t<1500?7:3; for(let i=0;i<n;i++) spawnSpark(px,py);
  }
- parts=parts.filter(p=>p.life>0&&p.y>-20);
+ parts=parts.filter(p=>(p.spark?p.life>0:p.age<p.max)&&p.y>-20);
  for(const p of parts){
-  p.x+=p.vx; p.y+=p.vy; if(p.spark){p.vy+=.18*devicePixelRatio;p.vx*=.985} p.life-=p.dec;
-  const al=Math.max(0,p.life);
+  p.x+=p.vx; p.y+=p.vy; if(p.spark){p.vy+=.18*devicePixelRatio;p.vx*=.985;p.life-=p.dec}else p.age++;
+  const al=p.spark?Math.max(0,p.life):Math.sin(Math.PI*Math.min(1,p.age/p.max));
   if(p.spark){cx.strokeStyle=`rgba(255,${150+Math.random()*80|0},40,${al})`;cx.lineWidth=p.r;cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(p.x-p.vx*2.2,p.y-p.vy*2.2);cx.stroke()}
   else{cx.fillStyle=`rgba(255,${110+al*90|0},20,${al*.8})`;cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill()}
  }
@@ -1485,7 +1487,7 @@ function loop(now){
  if(onHome){
   if(!animDone){ if(t0===null)t0=now; tNow=now-t0; if(scrollY>4)skipIntro(); if(tNow>=END){tNow=END;animDone=true} }
   renderForge(tNow); placeForge();
-  if(intro.getBoundingClientRect().bottom>0) drawParts(tNow);
+  if(($('.hero-full')||intro).getBoundingClientRect().bottom>0) drawParts(tNow);
  } else {forge.style.visibility='hidden';navLogo.style.opacity=1}
  requestAnimationFrame(loop);
 }
