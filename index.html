@@ -672,6 +672,44 @@ body.menu-open header.nav{z-index:60}
 .intro:after{content:"";position:absolute;left:0;right:0;bottom:0;height:40%;background:linear-gradient(rgba(17,17,19,0),#111113);pointer-events:none}
 .intro>#forgeSlot,.intro .glow{z-index:1}
 @media (max-width:900px){header.nav{backdrop-filter:none;background:#111113}.techbg .spec{backdrop-filter:none}.hbg img{animation:none}#forge img{will-change:clip-path,opacity}}
+
+/* ===== MAQUILA ===== */
+.mhero{position:relative;min-height:72vh;display:flex;align-items:center;padding:90px 0 80px;overflow:hidden;background:#111113}
+.mhbg{position:absolute;inset:0}.mhbg img{width:100%;height:100%;object-fit:cover;object-position:center 55%;animation:kbh 26s ease-in-out infinite alternate}
+.mhero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,17,19,.7),rgba(17,17,19,.45) 40%,var(--d1) 100%),linear-gradient(90deg,rgba(17,17,19,.92),rgba(17,17,19,.4) 60%,rgba(17,17,19,.2))}
+.mhcontent{position:relative;z-index:1;width:100%}
+.mhero h1{font-size:64px;color:#fff;max-width:640px;margin:14px 0 16px}
+.mhero p{color:#d6d7d9;max-width:560px;font-size:17px;margin-bottom:26px}
+.mhero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.mfacts{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.mfacts span{background:rgba(17,17,19,.7);border:1px solid #3a3c42;border-radius:999px;padding:8px 14px;color:#c9cbcf;font-size:14px}
+.mfacts b{color:var(--y)}
+.scards{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.scard{display:flex;flex-direction:column;gap:6px;background:var(--d3);border:1px solid var(--dl);border-radius:12px;padding:18px;text-decoration:none;color:var(--tx);transition:border-color .25s,transform .25s}
+.scard b{font:700 21px "Barlow Condensed";color:#fff;margin-top:6px}.scard small{color:var(--mut);font-size:13px;flex:1}
+.scard em{font-style:normal;color:var(--y);font-size:13px;font-weight:600}
+.scard .pi,.mtext .pi{width:44px;height:44px;border-radius:10px;background:#2a2b30;display:flex;align-items:center;justify-content:center}
+.scard svg,.mtext svg{width:24px;height:24px;fill:none;stroke:var(--y);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.scard:hover{border-color:#5a4a20;transform:translateY(-3px)}.scard:hover .pi{background:var(--y)}.scard:hover svg{stroke:var(--k)}
+.mblocks{display:flex;flex-direction:column;gap:56px}
+.mblock{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center;scroll-margin-top:90px}
+.mblock.rev .mimg{order:2}
+.mimg{border-radius:14px;overflow:hidden;border:1px solid var(--dl);height:380px}
+.mimg img{width:100%;height:100%;object-fit:cover;transition:transform .6s}.mblock:hover .mimg img{transform:scale(1.04)}
+.mtext h3{font-size:34px;color:#fff;margin:14px 0 8px}.mtext p{color:var(--mut);margin-bottom:16px}
+.mlist{list-style:none;display:grid;gap:8px;margin-bottom:22px}
+.mlist li{position:relative;padding-left:26px;color:#e1e2e4}
+.mlist li:before{content:"";position:absolute;left:4px;top:9px;width:8px;height:8px;border-radius:2px;background:var(--y);transform:rotate(45deg)}
+.mlist.check li:before{content:"✓";background:none;transform:none;color:var(--y);top:0;left:2px;width:auto;height:auto;font-weight:700}
+.msteps{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;counter-reset:s;position:relative}
+.mstep{position:relative;background:var(--d3);border:1px solid var(--dl);border-radius:12px;padding:20px 16px}
+.mstep span{font:700 34px "Barlow Condensed";color:var(--y);display:block;line-height:1}
+.mstep b{display:block;color:#fff;font-size:17px;margin:8px 0 4px}.mstep small{color:var(--mut);font-size:13px}
+.mstep:not(:last-child):after{content:"›";position:absolute;right:-11px;top:50%;transform:translateY(-50%);color:var(--y);font-size:22px;z-index:1}
+.mformwrap{display:grid;grid-template-columns:1fr 1.3fr;gap:48px;align-items:start;scroll-margin-top:80px}
+#mform{scroll-margin-top:70px}
+@media (max-width:1100px){.scards{grid-template-columns:repeat(3,1fr)}.msteps{grid-template-columns:repeat(3,1fr)}.mstep:after{display:none}}
+@media (max-width:900px){.mhero h1{font-size:40px}.mhbg img{animation:none}.scards{grid-template-columns:1fr 1fr}.mblock,.mformwrap{grid-template-columns:1fr;gap:20px}.mblock.rev .mimg{order:0}.mimg{height:240px}.msteps{grid-template-columns:1fr}.mtext h3{font-size:28px}}
 @media (max-width:900px){.menu{background:var(--d0);border-color:var(--dl)}.side .box{display:block;overflow:visible}.btiles{display:flex;overflow-x:auto;padding:8px;scroll-snap-type:x mandatory}.btile{flex:0 0 92px;scroll-snap-align:start}.bitem{border-right-color:var(--dl)}}
 </style>
 </head>
@@ -685,6 +723,7 @@ body.menu-open header.nav{z-index:60}
  <nav class="menu" id="menu">
   <a href="#inicio" data-r="inicio">Inicio</a>
   <a href="#nosotros" data-r="nosotros">Quiénes somos</a>
+  <a href="#maquila" data-r="maquila">Maquila</a>
   <a href="#catalogo" data-r="catalogo">Catálogo</a>
   <a href="#contacto" data-r="contacto">Contacto</a>
   <span class="navsoc"><a href="https://www.facebook.com/rb.fundicion" target="_blank" rel="noopener" aria-label="Facebook de RB Fundición" title="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v7h4v-7h3l1-4h-4V8z"/></svg></a><a href="https://www.instagram.com/rbfundicion/" target="_blank" rel="noopener" aria-label="Instagram de RB Fundición" title="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a></span>
@@ -859,6 +898,54 @@ body.menu-open header.nav{z-index:60}
  <section class="cta"><div class="wrap"><h2>¿Tienes un proyecto? Cotiza con nosotros</h2><a class="btn btn-k" href="#contacto">Contáctanos</a></div></section>
 </div>
 
+<!-- MAQUILA -->
+<div class="page hidden" id="p-maquila">
+ <section class="mhero">
+  <div class="mhbg"><img src="img/planta-moldes-panoramica.webp" alt="Planta de RB con moldes listos para colar"></div>
+  <div class="wrap mhcontent">
+   <div class="eyebrow">Maquila de fundición</div>
+   <h1>Tu pieza, fundida a la medida</h1>
+   <p>Trae tu plano, una foto o la pieza original. Nosotros desarrollamos el modelo, la fundimos en el material que necesitas y te la entregamos lista para trabajar, desde una sola pieza hasta producción en serie.</p>
+   <div class="ctas"><a class="btn btn-y" data-line="maquila" data-wa="Hola, quiero cotizar una pieza de maquila.">Cotizar por WhatsApp</a><a class="btn btn-o" href="#maquila" data-jump="mform">Enviar solicitud</a></div>
+   <div class="mfacts"><span><b>0.5–550 kg</b> por pieza</span><span><b>Hierro, acero</b> y aleaciones</span><span><b>Normas ASTM</b></span></div>
+  </div>
+ </section>
+
+ <section class="block"><div class="wrap">
+  <div class="eyebrow">Sectores</div><h2 class="h2">Fundimos para la industria que mueve a México</h2>
+  <div class="scards"><a class="scard" href="#maquila" data-jump="m-ind"><span class="pi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg></span><b>Industria y manufactura</b><small>Refacciones de desgaste y componentes de transmisión para maquinaria de planta.</small><em>Ver más →</em></a><a class="scard" href="#maquila" data-jump="m-vid"><span class="pi"><svg viewBox="0 0 24 24"><path d="M10 2h4v4l2 3v12a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V9l2-3z"/><path d="M8 13h8"/></svg></span><b>Industria del vidrio</b><small>Moldes que soportan el trabajo continuo a alta temperatura de las líneas de envase.</small><em>Ver más →</em></a><a class="scard" href="#maquila" data-jump="m-tra"><span class="pi"><svg viewBox="0 0 24 24"><path d="M2 7h12v9H2zM14 10h4l3 3v3h-7z"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></span><b>Transporte y minería</b><small>Piezas que trabajan bajo carga y vibración en equipo pesado.</small><em>Ver más →</em></a><a class="scard" href="#maquila" data-jump="m-agr"><span class="pi"><svg viewBox="0 0 24 24"><path d="M12 21v-9"/><path d="M12 12c0-4 3-7 7-7 0 4-3 7-7 7z"/><path d="M12 15c0-3-2-5-5-5 0 3 2 5 5 5z"/></svg></span><b>Agroindustria</b><small>Refacciones para ingenios, tequileras y maquinaria del campo.</small><em>Ver más →</em></a><a class="scard" href="#maquila" data-jump="m-esp"><span class="pi"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg></span><b>Proyectos especiales</b><small>Piezas únicas o de bajo volumen que no encuentras en ningún catálogo.</small><em>Ver más →</em></a></div>
+ </div></section>
+
+ <section class="block alt"><div class="wrap mblocks"><div class="mblock" id="m-ind"><div class="mimg"><img src="img/reductor-engranes.webp" alt="Industria y manufactura" loading="lazy"></div><div class="mtext"><span class="pi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg></span><h3>Industria y manufactura</h3><p>Refacciones de desgaste y componentes de transmisión para maquinaria de planta.</p><ul class="mlist"><li>Engranes, coronas y mazas</li><li>Chumaceras y coples</li><li>Válvulas industriales</li><li>Carcasas y bombas para agua y lodos</li></ul><a class="btn btn-y" data-line="maquila" data-wa="Hola, quiero cotizar maquila de piezas industriales.">Cotizar por WhatsApp</a></div></div><div class="mblock rev" id="m-vid"><div class="mimg"><img src="img/molde-botella.webp" alt="Industria del vidrio" loading="lazy"></div><div class="mtext"><span class="pi"><svg viewBox="0 0 24 24"><path d="M10 2h4v4l2 3v12a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V9l2-3z"/><path d="M8 13h8"/></svg></span><h3>Industria del vidrio</h3><p>Moldes que soportan el trabajo continuo a alta temperatura de las líneas de envase.</p><ul class="mlist"><li>Moldes para botella y envase</li><li>Bombillos</li><li>Reposición de moldes a partir de muestra</li><li>Piezas con maquinado de precisión</li></ul><a class="btn btn-y" data-line="maquila" data-wa="Hola, quiero cotizar moldes para la industria del vidrio.">Cotizar por WhatsApp</a></div></div><div class="mblock" id="m-tra"><div class="mimg"><img src="img/soportes-suspension.webp" alt="Transporte y minería" loading="lazy"></div><div class="mtext"><span class="pi"><svg viewBox="0 0 24 24"><path d="M2 7h12v9H2zM14 10h4l3 3v3h-7z"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></span><h3>Transporte y minería</h3><p>Piezas que trabajan bajo carga y vibración en equipo pesado.</p><ul class="mlist"><li>Partes de suspensión para tractocamiones</li><li>Piezas para excavadoras</li><li>Cadenas transportadoras en hierro o acero</li><li>Soportes y bases a la medida</li></ul><a class="btn btn-y" data-line="maquila" data-wa="Hola, quiero cotizar maquila de piezas para transporte o minería.">Cotizar por WhatsApp</a></div></div><div class="mblock rev" id="m-agr"><div class="mimg"><img src="img/catarina.webp" alt="Agroindustria" loading="lazy"></div><div class="mtext"><span class="pi"><svg viewBox="0 0 24 24"><path d="M12 21v-9"/><path d="M12 12c0-4 3-7 7-7 0 4-3 7-7 7z"/><path d="M12 15c0-3-2-5-5-5 0 3 2 5 5 5z"/></svg></span><h3>Agroindustria</h3><p>Refacciones para ingenios, tequileras y maquinaria del campo.</p><ul class="mlist"><li>Catarinas y cadenas para transportadores</li><li>Refacciones para la industria tequilera y azucarera</li><li>Implementos agrícolas</li><li>Piezas de reposición descontinuadas</li></ul><a class="btn btn-y" data-line="maquila" data-wa="Hola, quiero cotizar maquila de piezas para agroindustria.">Cotizar por WhatsApp</a></div></div><div class="mblock" id="m-esp"><div class="mimg"><img src="img/helice.webp" alt="Proyectos especiales" loading="lazy"></div><div class="mtext"><span class="pi"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg></span><h3>Proyectos especiales</h3><p>Piezas únicas o de bajo volumen que no encuentras en ningún catálogo.</p><ul class="mlist"><li>Hélices y piezas hidráulicas</li><li>Piezas decorativas y artísticas</li><li>Prototipos y piezas únicas</li><li>Reproducción a partir de una pieza original</li></ul><a class="btn btn-y" data-line="maquila" data-wa="Hola, quiero cotizar un proyecto especial de fundición.">Cotizar por WhatsApp</a></div></div></div></section>
+
+ <section class="block dark"><div class="wrap">
+  <div class="eyebrow">Cómo trabajamos</div><h2 class="h2">De tu idea a la pieza terminada en 5 pasos</h2>
+  <div class="msteps"><div class="mstep"><span>01</span><b>Envíanos tu pieza</b><small>Plano, foto o muestra física, con la cantidad que necesitas.</small></div><div class="mstep"><span>02</span><b>Revisión técnica</b><small>Analizamos material, peso y proceso, y te enviamos la cotización.</small></div><div class="mstep"><span>03</span><b>Modelo y molde</b><small>Fabricamos el modelo y elegimos el sistema de moldeo adecuado.</small></div><div class="mstep"><span>04</span><b>Fundición y control</b><small>Fundimos por inducción y verificamos composición y dureza.</small></div><div class="mstep"><span>05</span><b>Entrega</b><small>Inspeccionamos cada pieza y la entregamos en la fecha acordada.</small></div></div>
+ </div></section>
+
+ <section class="block" id="mform"><div class="wrap mformwrap">
+  <div>
+   <div class="eyebrow">Solicita tu cotización</div><h2 class="h2">Cuéntanos qué necesitas</h2>
+   <p style="color:#555a61;margin-bottom:18px">Entre más datos nos compartas, más rápida y precisa será tu cotización. Si no conoces algún dato, déjalo en blanco y te asesoramos.</p>
+   <ul class="mlist check"><li>Plano o fotos de la pieza</li><li>Material, si lo conoces</li><li>Cantidad de piezas</li><li>Peso o medidas aproximadas</li><li>Para qué se usa la pieza</li></ul>
+  </div>
+  <form class="cform form" id="mqform" novalidate>
+   <div class="row2"><div class="f"><label for="mqn">Nombre*</label><input id="mqn" required><div class="err">Escribe tu nombre</div></div><div class="f"><label for="mqe">Empresa <span style="font-weight:400;color:var(--mut)">(opcional)</span></label><input id="mqe"></div></div>
+   <div class="f"><label for="mqp">¿Qué pieza necesitas?*</label><input id="mqp" required placeholder="Ej. engrane de 40 dientes, molde para botella…"><div class="err">Describe la pieza</div></div>
+   <div class="row2"><div class="f"><label for="mqm">Material</label><select id="mqm"><option>No sé, necesito asesoría</option><option>Hierro nodular</option><option>Hierro gris</option><option>Acero al carbón</option><option>Acero al manganeso</option><option>Acero inoxidable</option><option>Bronce</option><option>Aluminio</option></select></div><div class="f"><label for="mqc">Cantidad*</label><input id="mqc" type="number" min="1" required><div class="err">Indica la cantidad</div></div></div>
+   <div class="f"><label for="mqw">Peso o medidas aproximadas <span style="font-weight:400;color:var(--mut)">(opcional)</span></label><input id="mqw" placeholder="Ej. 12 kg, 30 cm de diámetro"></div>
+   <div class="f"><label for="mqx">Comentarios</label><textarea id="mqx" rows="3"></textarea></div>
+   <button class="btn btn-g" style="width:100%">Enviar por WhatsApp</button>
+   <p class="note">Se abre WhatsApp con tu solicitud lista. Ahí mismo puedes adjuntar tu plano o fotos de la pieza.</p>
+  </form>
+ </div></section>
+
+ <section class="block alt"><div class="wrap">
+  <div class="eyebrow">Clientes</div><h2 class="h2">Empresas que confían en RB</h2>
+  <div class="marq" data-clients></div>
+ </div></section>
+</div>
+
 <!-- CATALOGO -->
 <div class="page hidden" id="p-catalogo">
  <div class="pagehead"><div class="wrap"><div style="display:flex;justify-content:space-between;align-items:center;gap:20px"><div><div class="eyebrow">RB Partes de Suspensión</div><h1>Encuentra tu pieza</h1><p>Partes de suspensión para camiones de uso rudo. Elige la marca, filtra por tipo de pieza o busca por código.</p></div><img src="img/rb-partes-suspension.webp" alt="RB Partes de Suspensión" style="width:130px;flex:none" class="susp"></div></div></div>
@@ -920,7 +1007,7 @@ body.menu-open header.nav{z-index:60}
 <footer><div class="wrap">
  <div class="cols">
   <div><img class="logo" src="img/logo-icon.webp" alt="RB"><p>RB-Soluciones Metálicas y Modelos S.A. de C.V.<br>Fundimos los metales que mueven la industria.</p></div>
-  <div><h4>Secciones</h4><a href="#inicio">Inicio</a><a href="#nosotros">Quiénes somos</a><a href="#catalogo">Catálogo</a><a href="#contacto">Contacto</a></div>
+  <div><h4>Secciones</h4><a href="#inicio">Inicio</a><a href="#nosotros">Quiénes somos</a><a href="#maquila">Maquila</a><a href="#catalogo">Catálogo</a><a href="#contacto">Contacto</a></div>
   <div><h4>Contacto</h4><p>Rastro #230, San Sebastián el Grande, Tlajomulco de Zúñiga, Jalisco, CP 45650<br>Perchas: 33 1220 8925<br>Maquila: 33 3337 7121<br>rb-ventas@outlook.com</p><div class="social"><a href="https://www.facebook.com/rb.fundicion" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v7h4v-7h3l1-4h-4V8z"/></svg></a><a href="https://www.instagram.com/rbfundicion/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a></div></div>
   <div><h4>Horario</h4><p>Lunes a viernes<br>7:00 a.m. a 5:00 p.m.<br>Sábado y domingo: cerrado</p></div>
  </div>
@@ -1409,7 +1496,7 @@ $('#pform').addEventListener('submit',e=>{e.preventDefault();
  if(editing){Object.assign(editing,data);logAct('Editó la pieza '+c)}else{PIECES.push({id:nextId(PIECES),...data});logAct('Agregó la pieza '+c)}
  closeM($('#mPiece'));afterChange((editing?'Pieza actualizada':'Pieza agregada. Ya aparece en el catálogo.')+(notes.length?' Además, '+notes.join('; ')+'.':''));
 });
-function renderClients(){const g=$('#clientsGrid');if(!g)return;const item=c=>`<div class="citem" title="${esc(c.n)}">${c.logo?`<img src="${c.logo}" alt="${esc(c.n)}">`:`<span>${esc(c.n)}</span>`}</div>`;const many=CLIENTS.length>=4&&!RM;g.classList.toggle('static',!many);g.innerHTML=CLIENTS.length?`<div class="mtrack" style="--n:${CLIENTS.length}">${CLIENTS.map(item).join('')}${many?CLIENTS.map(item).join('').replace(/class="citem"/g,'class="citem" aria-hidden="true"'):''}</div>`:''}
+function renderClients(){const item=c=>`<div class="citem" title="${esc(c.n)}">${c.logo?`<img src="${c.logo}" alt="${esc(c.n)}">`:`<span>${esc(c.n)}</span>`}</div>`;const many=CLIENTS.length>=4&&!RM;document.querySelectorAll('#clientsGrid,.marq[data-clients]').forEach(g=>{g.classList.toggle('static',!many);g.innerHTML=CLIENTS.length?`<div class="mtrack" style="--n:${CLIENTS.length}">${CLIENTS.map(item).join('')}${many?CLIENTS.map(item).join('').replace(/class="citem"/g,'class="citem" aria-hidden="true"'):''}</div>`:''})}
 function renderPanel(){if(!$('#pwrap').classList.contains('hidden'))renderView()}
 function refresh(){renderGrid();renderClients();badges();$('#statPieces').textContent=live().length}
 
@@ -1501,7 +1588,7 @@ addEventListener('resize',()=>{sizeIntro();placeForge()});
 function countUp(el){const to=+el.dataset.count,suf=el.dataset.suffix||'',pre=el.dataset.pre||'',st0=performance.now();const f=n=>{const k=clamp((n-st0)/1200);el.textContent=pre+Math.round(to*easeOut(k))+(k===1?suf:'');if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');e.target.querySelectorAll('[data-count]').forEach(countUp);if(e.target.dataset.count)countUp(e.target);io.unobserve(e.target)}),{threshold:.15});
 function setupReveal(){
- document.querySelectorAll('#site section.block .eyebrow, #site section.block .h2, #site section.block .lnk, .about-row p, .mini-stats, #site .cards3>*, #site .cards4>*, .pcard8, .specs>*, .faq details, .clients>*, .tl>div, .cta .wrap>*, .stats>*, .contact>*, .hero .wrap>*').forEach(el=>{
+ document.querySelectorAll('#site section.block .eyebrow, #site section.block .h2, #site section.block .lnk, .about-row p, .mini-stats, #site .cards3>*, #site .cards4>*, .scard, .mblock, .mstep, .pcard8, .specs>*, .faq details, .clients>*, .tl>div, .cta .wrap>*, .stats>*, .contact>*, .hero .wrap>*').forEach(el=>{
   if(el.closest('#intro'))return;
   const sib=[...el.parentElement.children].indexOf(el);
   el.classList.add('rv'); el.style.transitionDelay=(sib%4)*90+'ms'; io.observe(el);
@@ -1547,13 +1634,21 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeWaMenu()});
   const b=e.target.closest('[data-lb]');if(b||e.target===lb){const a=b?b.dataset.lb:'close';if(a==='close')lb.classList.remove('open');if(a==='next'){i=(i+1)%list.length;show()}if(a==='prev'){i=(i-1+list.length)%list.length;show()}}});
  document.addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')lb.classList.remove('open');if(e.key==='ArrowRight'){i=(i+1)%list.length;show()}if(e.key==='ArrowLeft'){i=(i-1+list.length)%list.length;show()}});
 })();
+
+// ====== MAQUILA ======
+document.addEventListener('click',e=>{const a=e.target.closest('[data-jump]');if(!a)return;e.preventDefault();const go=()=>{const t=document.getElementById(a.dataset.jump);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})};if(location.hash!=='#maquila'){location.hash='maquila';setTimeout(go,80)}else go()});
+$('#mqform').addEventListener('submit',e=>{e.preventDefault();
+ const n=$('#mqn').value.trim(),em=$('#mqe').value.trim(),pz=$('#mqp').value.trim(),c=parseInt($('#mqc').value,10),m=$('#mqm').value,w=$('#mqw').value.trim(),x=$('#mqx').value.trim();
+ if(![check($('#mqn'),!!n),check($('#mqp'),!!pz),check($('#mqc'),c>=1)].every(Boolean))return;
+ const msg=`Hola, quiero cotizar una pieza de maquila.\nPieza: ${pz}\nMaterial: ${m}\nCantidad: ${c}`+(w?`\nPeso o medidas: ${w}`:'')+`\nNombre: ${n}`+(em?`\nEmpresa: ${em}`:'')+(x?`\nComentarios: ${x}`:'')+`\n(Adjunto plano o fotos de la pieza)`;
+ window.open(waLink(msg,'maquila'),'_blank','noopener');toast('Abriendo WhatsApp de maquila con tu solicitud');});
 // ====== NAVEGACIÓN ======
 function route(){
  const r=(location.hash||'#inicio').slice(1);
  document.querySelectorAll('.modal.open').forEach(m=>m.classList.remove('open'));
- const r0=r.split('/')[0],isPanel=r0==='panel';onHome=(r==='inicio'||!['nosotros','catalogo','contacto','panel'].includes(r0));$('#site').classList.toggle('hidden',isPanel);$('#panel').classList.toggle('hidden',!isPanel);
+ const r0=r.split('/')[0],isPanel=r0==='panel';onHome=(r==='inicio'||!['nosotros','maquila','catalogo','contacto','panel'].includes(r0));$('#site').classList.toggle('hidden',isPanel);$('#panel').classList.toggle('hidden',!isPanel);
  if(isPanel){showPanel(r.split('/')[1]||'inicio');return}
- const pg=['inicio','nosotros','catalogo','contacto'].includes(r)?r:'inicio';
+ const pg=['inicio','nosotros','maquila','catalogo','contacto'].includes(r)?r:'inicio';
  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('hidden',p.id!=='p-'+pg));
  document.querySelectorAll('.menu a[data-r]').forEach(a=>a.classList.toggle('on',a.dataset.r===pg));
  setMenu(false);window.scrollTo(0,0);
