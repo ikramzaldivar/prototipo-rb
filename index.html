@@ -18,7 +18,7 @@ body{font-family:Barlow,system-ui,sans-serif;color:var(--k);background:var(--w);
 h1,h2,h3,.cond{font-family:"Barlow Condensed",Barlow,sans-serif;letter-spacing:.2px;line-height:1.1}
 a{color:inherit}
 img{max-width:100%;display:block}
-.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+.wrap{max-width:1320px;margin:0 auto;padding:0 32px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:2px solid transparent;border-radius:8px;padding:11px 20px;font:600 15px Barlow,sans-serif;cursor:pointer;text-decoration:none;transition:.15s}
 .btn-y{background:var(--y);color:var(--k)}.btn-y:hover{background:var(--yd)}
 .btn-k{background:var(--k);color:#fff}.btn-k:hover{background:#000}
@@ -31,7 +31,7 @@ img{max-width:100%;display:block}
 .top{background:var(--k);color:#c9cbcf;font-size:13px}
 .top .wrap{display:flex;justify-content:space-between;padding-top:6px;padding-bottom:6px;gap:12px;flex-wrap:wrap}
 header.nav{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid var(--line)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:70px}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:70px;max-width:none}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
 .brand img{height:48px;width:auto}
 .brand b{font:700 20px "Barlow Condensed";display:block;line-height:1}
@@ -711,6 +711,7 @@ body.menu-open header.nav{z-index:60}
 @media (max-width:1100px){.scards{grid-template-columns:repeat(3,1fr)}.msteps{grid-template-columns:repeat(3,1fr)}.mstep:after{display:none}}
 @media (max-width:900px){.mhero h1{font-size:40px}.mhbg img{animation:none}.scards{grid-template-columns:1fr 1fr}.mblock,.mformwrap{grid-template-columns:1fr;gap:20px}.mblock.rev .mimg{order:0}.mimg{height:240px}.msteps{grid-template-columns:1fr}.mtext h3{font-size:28px}}
 @media (max-width:900px){.menu{background:var(--d0);border-color:var(--dl)}.side .box{display:block;overflow:visible}.btiles{display:flex;overflow-x:auto;padding:8px;scroll-snap-type:x mandatory}.btile{flex:0 0 92px;scroll-snap-align:start}.bitem{border-right-color:var(--dl)}}
+@media (max-width:900px){.wrap{padding:0 18px}}
 </style>
 </head>
 <body>
@@ -1561,15 +1562,14 @@ function drawParts(t){
  }
  cx.globalCompositeOperation='source-over';
 }
-// viaje del logo hacia la barra al hacer scroll
+// el logo grande se desvanece al hacer scroll; el del menú siempre está visible
 function placeForge(){
  if(!onHome){forge.style.visibility='hidden';navLogo.style.opacity=1;return}
  const s=slot.getBoundingClientRect(), n=navLogo.getBoundingClientRect();
  const p=clamp(scrollY/(intro.offsetHeight*.5)), e=easeIO(p);
- const sc=lerp(1,n.height/s.height,e);
- forge.style.transform=`translate(${lerp(s.left,n.left,e)}px,${lerp(s.top,n.top,e)}px) scale(${sc})`;
- const docked=p>=1;
- forge.style.visibility=docked?'hidden':'visible'; navLogo.style.opacity=docked?1:0;
+ forge.style.transform=`translate(${s.left}px,${s.top}px) scale(${lerp(1,.85,e)})`;
+ forge.style.opacity=1-e;
+ forge.style.visibility=p>=1?'hidden':'visible'; navLogo.style.opacity=1;
 }
 function skipIntro(){ if(!animDone){ t0=performance.now()-END; } }
 ['wheel','touchmove','keydown'].forEach(ev=>addEventListener(ev,skipIntro,{passive:true}));
