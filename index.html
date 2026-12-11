@@ -911,12 +911,6 @@ body.menu-open header.nav{z-index:60}
   <div class="gmason" data-gal><figure class="gtile"><img src="img/min/planta-moldeo.webp" data-full="img/planta-moldeo.webp" alt="Área de moldeo en la planta" loading="lazy" decoding="async"><figcaption>Área de moldeo en la planta</figcaption></figure><figure class="gtile"><img src="img/min/molde-vidrio-incandescente.webp" data-full="img/molde-vidrio-incandescente.webp" alt="Molde para la industria del vidrio en operación" loading="lazy" decoding="async"><figcaption>Molde para la industria del vidrio en operación</figcaption></figure><figure class="gtile"><img src="img/min/reductor-engranes.webp" data-full="img/reductor-engranes.webp" alt="Reductor con engranes fundidos" loading="lazy" decoding="async"><figcaption>Reductor con engranes fundidos</figcaption></figure><figure class="gtile"><img src="img/min/valvula.webp" data-full="img/valvula.webp" alt="Válvula industrial" loading="lazy" decoding="async"><figcaption>Válvula industrial</figcaption></figure><figure class="gtile"><img src="img/min/carcasa-bomba.webp" data-full="img/carcasa-bomba.webp" alt="Carcasa de bomba" loading="lazy" decoding="async"><figcaption>Carcasa de bomba</figcaption></figure><figure class="gtile"><img src="img/min/catarina.webp" data-full="img/catarina.webp" alt="Catarina para cadena transportadora" loading="lazy" decoding="async"><figcaption>Catarina para cadena transportadora</figcaption></figure><figure class="gtile"><img src="img/min/anillos-fundidos.webp" data-full="img/anillos-fundidos.webp" alt="Anillos fundidos" loading="lazy" decoding="async"><figcaption>Anillos fundidos</figcaption></figure><figure class="gtile"><img src="img/min/soportes-suspension.webp" data-full="img/soportes-suspension.webp" alt="Soportes para suspensión" loading="lazy" decoding="async"><figcaption>Soportes para suspensión</figcaption></figure><figure class="gtile"><img src="img/min/lote-piezas-suspension.webp" data-full="img/lote-piezas-suspension.webp" alt="Lote de piezas de suspensión" loading="lazy" decoding="async"><figcaption>Lote de piezas de suspensión</figcaption></figure><figure class="gtile"><img src="img/min/piezas-maquinadas.webp" data-full="img/piezas-maquinadas.webp" alt="Piezas fundidas con maquinado" loading="lazy" decoding="async"><figcaption>Piezas fundidas con maquinado</figcaption></figure><figure class="gtile"><img src="img/min/molde-botella.webp" data-full="img/molde-botella.webp" alt="Molde para botella de vidrio" loading="lazy" decoding="async"><figcaption>Molde para botella de vidrio</figcaption></figure><figure class="gtile"><img src="img/min/molde-vidrio.webp" data-full="img/molde-vidrio.webp" alt="Molde para vidrio" loading="lazy" decoding="async"><figcaption>Molde para vidrio</figcaption></figure><figure class="gtile"><img src="img/min/helice.webp" data-full="img/helice.webp" alt="Hélice fundida" loading="lazy" decoding="async"><figcaption>Hélice fundida</figcaption></figure><figure class="gtile"><img src="img/min/pieza-artistica.webp" data-full="img/pieza-artistica.webp" alt="Pieza artística fundida" loading="lazy" decoding="async"><figcaption>Pieza artística fundida</figcaption></figure></div>
  </div></section>
 
- <section class="block alt"><div class="wrap">
-  <div class="eyebrow">Nuestros clientes</div><h2 class="h2">Empresas que confían en RB</h2>
-  <div class="marq" id="clientsGrid"></div>
-  <p style="font-size:13px;color:var(--steel);margin-top:12px">Logotipos ficticios de ejemplo. RB los agrega y elimina desde el panel de administración.</p>
- </div></section>
-
  <section class="cta"><div class="wrap"><h2>¿Tienes un proyecto? Cotiza con nosotros</h2><a class="btn btn-k" href="#contacto">Contáctanos</a></div></section>
 </div>
 
@@ -960,11 +954,6 @@ body.menu-open header.nav{z-index:60}
    <button class="btn btn-g" style="width:100%">Enviar por WhatsApp</button>
    <p class="note">Se abre WhatsApp con tu solicitud lista. Ahí mismo puedes adjuntar tu plano o fotos de la pieza.</p>
   </form>
- </div></section>
-
- <section class="block alt"><div class="wrap">
-  <div class="eyebrow">Clientes</div><h2 class="h2">Empresas que confían en RB</h2>
-  <div class="marq" data-clients></div>
  </div></section>
 </div>
 
@@ -1062,7 +1051,6 @@ body.menu-open header.nav{z-index:60}
     <a href="#panel/marcas" data-v="marcas">Marcas</a>
     <a href="#panel/materiales" data-v="materiales">Tipos de material</a>
     <a href="#panel/tipos" data-v="tipos">Tipos de pieza</a>
-    <a href="#panel/clientes" data-v="clientes">Logos de clientes</a>
     <a href="#panel/cotizaciones" data-v="cotizaciones">Cotizaciones recibidas <span class="nb" id="nbQ"></span></a>
     <a href="#panel/papelera" data-v="papelera">Papelera <span class="nb" id="nbT"></span></a>
     <a href="#panel/actividad" data-v="actividad">Registro de actividad</a>
@@ -1334,7 +1322,7 @@ function touchIdle(){clearTimeout(idleT);idleT=setTimeout(()=>{if(logged()){setL
 ['click','keydown'].forEach(ev=>addEventListener(ev,touchIdle,{passive:true}));
 
 // --- navegación del panel ---
-const VIEWS={inicio:'Inicio del panel',piezas:'Piezas',marcas:'Marcas',materiales:'Tipos de material',tipos:'Tipos de pieza',clientes:'Logos de clientes',cotizaciones:'Cotizaciones recibidas',papelera:'Papelera',actividad:'Registro de actividad',respaldo:'Respaldo',cuenta:'Mi cuenta y contraseña'};
+const VIEWS={inicio:'Inicio del panel',piezas:'Piezas',marcas:'Marcas',materiales:'Tipos de material',tipos:'Tipos de pieza',cotizaciones:'Cotizaciones recibidas',papelera:'Papelera',actividad:'Registro de actividad',respaldo:'Respaldo',cuenta:'Mi cuenta y contraseña'};
 let curView='inicio';
 $('#pmob').innerHTML=Object.entries(VIEWS).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
 $('#pmob').addEventListener('change',e=>location.hash='panel/'+e.target.value);
@@ -1359,7 +1347,7 @@ function renderView(){
   <div class="pgrid2"><div class="pcard"><div class="pch"><h3>Piezas más cotizadas · 30 días</h3><a class="lnk" href="#panel/cotizaciones">Ver todas</a></div>${bars(top)}</div>
   <div class="pcard"><div class="pch"><h3>Últimas cotizaciones</h3><a class="lnk" href="#panel/cotizaciones">Ver todas</a></div><ul class="feed">${QUOTES.slice().sort((a,b)=>b.t-a.t).slice(0,5).map(q=>`<li><b>${esc(q.codigo)}</b> · ${q.cantidad} pza${q.cantidad===1?'':'s'}<span>${esc(q.nombre)}${q.empresa?' · '+esc(q.empresa):''} · ${fday(q.t)}</span></li>`).join('')||'<li class="muted">Sin cotizaciones</li>'}</ul></div>
   <div class="pcard"><div class="pch"><h3>Actividad reciente</h3><a class="lnk" href="#panel/actividad">Ver registro</a></div><ul class="feed">${LOG.slice(0,5).map(l=>`<li>${esc(l.a)}<span>${esc(l.u)} · ${fdate(l.t)}</span></li>`).join('')}</ul></div>
-  <div class="pcard"><div class="pch"><h3>Accesos rápidos</h3></div><div class="quick"><button class="sm" data-act="addPiece">+ Agregar pieza</button><a class="sm" href="#panel/marcas">Administrar marcas</a><a class="sm" href="#panel/clientes">Logos de clientes</a><a class="sm" href="#panel/respaldo">Descargar respaldo</a></div><p class="muted" style="margin-top:12px">Las cotizaciones y la actividad iniciales son datos de ejemplo.</p></div></div>`;
+  <div class="pcard"><div class="pch"><h3>Accesos rápidos</h3></div><div class="quick"><button class="sm" data-act="addPiece">+ Agregar pieza</button><a class="sm" href="#panel/marcas">Administrar marcas</a><a class="sm" href="#panel/respaldo">Descargar respaldo</a></div><p class="muted" style="margin-top:12px">Las cotizaciones y la actividad iniciales son datos de ejemplo.</p></div></div>`;
  }
  else if(v==='piezas'){
   V.innerHTML=head('Piezas del catálogo',`${live().length} piezas publicadas`,`<button class="btn btn-y" data-act="addPiece">+ Agregar pieza</button>`)+
@@ -1399,7 +1387,7 @@ function renderView(){
  }
  else if(v==='respaldo'){
   V.innerHTML=head('Respaldo','Copia de seguridad de toda la información del sitio')+
-  `<div class="pgrid2"><div class="pcard"><h3>Descargar respaldo</h3><p class="muted" style="margin:6px 0 14px">Descarga un archivo con piezas, marcas, filtros, clientes, cotizaciones y registro. Recomendado: una vez por semana y antes de cambios grandes.</p><button class="btn btn-y" data-act="backup">Descargar respaldo</button></div>
+  `<div class="pgrid2"><div class="pcard"><h3>Descargar respaldo</h3><p class="muted" style="margin:6px 0 14px">Descarga un archivo con piezas, marcas, filtros, cotizaciones y registro. Recomendado: una vez por semana y antes de cambios grandes.</p><button class="btn btn-y" data-act="backup">Descargar respaldo</button></div>
   <div class="pcard"><h3>Restaurar un respaldo</h3><p class="muted" style="margin:6px 0 14px">Reemplaza la información actual por la de un archivo de respaldo descargado antes.</p><label class="btn btn-line">Elegir archivo…<input type="file" id="restoreFile" accept="application/json,.json" hidden></label></div>
   <div class="pcard"><h3>Restablecer la demo</h3><p class="muted" style="margin:6px 0 14px">Solo en este prototipo: vuelve a los datos originales del catálogo de RB.</p><button class="btn btn-danger" data-act="reset">Restablecer demo</button></div></div>`;
  }
