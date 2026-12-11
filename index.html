@@ -712,6 +712,27 @@ body.menu-open header.nav{z-index:60}
 @media (max-width:900px){.mhero h1{font-size:40px}.mhbg img{animation:none}.scards{grid-template-columns:1fr 1fr}.mblock,.mformwrap{grid-template-columns:1fr;gap:20px}.mblock.rev .mimg{order:0}.mimg{height:240px}.msteps{grid-template-columns:1fr}.mtext h3{font-size:28px}}
 @media (max-width:900px){.menu{background:var(--d0);border-color:var(--dl)}.side .box{display:block;overflow:visible}.btiles{display:flex;overflow-x:auto;padding:8px;scroll-snap-type:x mandatory}.btile{flex:0 0 92px;scroll-snap-align:start}.bitem{border-right-color:var(--dl)}}
 @media (max-width:900px){.wrap{padding:0 18px}}
+
+/* ===== PANEL EN CELULAR: TABLAS COMO TARJETAS ===== */
+@media (max-width:700px){
+ table:has(#ptable) thead,table:has(#ctable) thead{display:none}
+ table:has(#ptable),table:has(#ctable),#ptable,#ctable{display:block;width:100%}
+ #ptable tr{display:grid;grid-template-columns:52px 1fr;column-gap:12px;row-gap:2px;padding:12px 14px;border-bottom:1px solid var(--dl)}
+ #ptable td{display:block;padding:0!important;border:0!important;grid-column:2;white-space:normal!important;font-size:14px}
+ #ptable td:nth-child(1){grid-column:1;grid-row:1/span 5}
+ #ptable td:nth-child(2) b{color:var(--y)}
+ #ptable td:nth-child(4),#ptable td:nth-child(5),#ptable td:nth-child(6){display:inline;font-size:12.5px;color:var(--mut)}
+ #ptable td:nth-child(4){grid-row:3}#ptable td:nth-child(5){grid-row:4}#ptable td:nth-child(6){grid-row:5}
+ #ptable td:nth-child(7){grid-column:1/-1;grid-row:auto;text-align:left!important;margin-top:8px;display:flex;gap:8px}
+ #ptable td:nth-child(7) button{flex:1}
+ #ctable tr{display:block;padding:12px 14px;border-bottom:1px solid var(--dl)}
+ #ctable td{display:block;padding:1px 0!important;border:0!important;font-size:14px;white-space:normal!important}
+ #ctable td:first-child{font-size:12px;color:var(--mut)}
+ #ctable td:empty{display:none}
+ #ctable td:nth-child(n+3)::before{color:var(--mut);font-size:12.5px;margin-right:6px}
+ #ctable td:nth-child(3)::before{content:"Marca:"}#ctable td:nth-child(4)::before{content:"Cantidad:"}
+ #ctable td:nth-child(5)::before{content:"Nombre:"}#ctable td:nth-child(6)::before{content:"Empresa:"}#ctable td:nth-child(7)::before{content:"Comentarios:"}
+}
 </style>
 </head>
 <body>
